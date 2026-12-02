@@ -85,6 +85,8 @@ jobs:
           path: trivy-results.sarif
           if-no-files-found: ignore
 
+          #test push 
+
       - name: Scan Docker image with Trivy
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 image --format table --severity CRITICAL,HIGH --exit-code 1 $DOCKER_IMAGE_NAME
